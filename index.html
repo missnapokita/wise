@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLBB BNK Web Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MASTERKIT AUDIO TOOL</p>
+        <h1>MLBB BNK Web Tool</h1>
+        <p class="subtitle">Extract or replace embedded WEM audio directly in your browser.</p>
+      </div>
+      <span class="badge">GitHub Pages Ready</span>
+    </header>
+
+    <section class="notice">
+      <strong>Important:</strong>
+      This browser version can extract and replace existing <code>.wem</code> files inside a BNK.
+      It cannot convert WAV/MP3 to a valid Wwise WEM because that requires Audiokinetic WwiseConsole on Windows.
+    </section>
+
+    <section class="card">
+      <h2>1. Open BNK</h2>
+      <label class="file-picker">
+        <input id="bnkInput" type="file" accept=".bnk,application/octet-stream" />
+        <span>Select BNK file</span>
+      </label>
+      <div id="bnkInfo" class="info-grid hidden">
+        <div><span>File</span><strong id="bnkName">—</strong></div>
+        <div><span>Size</span><strong id="bnkSize">—</strong></div>
+        <div><span>WEM count</span><strong id="wemCount">—</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Embedded WEM files</h2>
+      <div id="emptyState" class="empty">Open a BNK file first.</div>
+      <div id="wemList" class="wem-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Replace selected WEM</h2>
+      <div class="form-row">
+        <label>
+          WEM ID
+          <select id="wemSelect" disabled>
+            <option value="">Select a BNK first</option>
+          </select>
+        </label>
+        <label class="file-picker compact">
+          <input id="replacementInput" type="file" accept=".wem,application/octet-stream" disabled />
+          <span>Select replacement WEM</span>
+        </label>
+      </div>
+
+      <div id="replacementInfo" class="replacement-info">No replacement WEM selected.</div>
+
+      <button id="buildButton" class="primary" disabled>Build modified BNK</button>
+    </section>
+
+    <section class="card muted-card">
+      <h2>Need WAV/MP3 → WEM?</h2>
+      <p>
+        Use Wwise Authoring or the Windows desktop tool first, then load the generated
+        <code>.wem</code> here.
+      </p>
+    </section>
+
+    <footer>
+      Files are processed locally in your browser and are not uploaded.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
